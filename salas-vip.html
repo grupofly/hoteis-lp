@@ -18,7 +18,8 @@ header h1{font-size:40px;margin:0 0 8px;font-weight:normal}header p{color:#bbb;m
 .stats{display:flex;justify-content:center;gap:28px;margin-top:22px;font-family:system-ui;color:#ddd;font-size:13px;flex-wrap:wrap}
 .stats b{display:block;font-family:Georgia,serif;font-size:26px;font-weight:normal;color:#fff}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;font-family:system-ui,sans-serif;z-index:5}
-nav button{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+nav.ap button{font-size:12.5px;padding:5px 11px}
 nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 nav input,nav select{padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:14px;max-width:280px}
 nav input{min-width:200px}nav .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
@@ -43,7 +44,8 @@ a{color:var(--acc)}
 .plastic .bank{font-size:15px;font-weight:700;letter-spacing:.3px;line-height:1.2;max-width:200px}
 .plastic .chipm{width:38px;height:28px;border-radius:5px;background:linear-gradient(135deg,#e8d29a,#b8974f)}
 .plastic .band{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;opacity:.9;text-align:right}
-.rank{position:absolute;top:12px;left:14px;font-family:Georgia,serif;font-size:30px;color:#c9bfae}
+.cimg{max-width:88%;max-height:180px;object-fit:contain;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.rank{z-index:2;position:absolute;top:12px;left:14px;font-family:Georgia,serif;font-size:30px;color:#c9bfae}
 /* espaços */
 .ph{height:180px;background:#eee;overflow:hidden;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -83,15 +85,15 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{view=b.datas
 function btn(lbl,on,fn){const b=document.createElement("button");b.textContent=lbl;b.className=on?"on":"";b.onclick=fn;nav.appendChild(b)}
 function sel(opts,val,fn){const s=document.createElement("select");s.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(t)}</option>`).join("");s.onchange=e=>fn(e.target.value);nav.appendChild(s)}
 function sep(){const d=document.createElement("span");d.className="sep";nav.appendChild(d)}
-function build(){setTabs();nav.innerHTML="";
+function build(){setTabs();nav.innerHTML="";nav.style.position=view==="destinos"?"static":"sticky";nav.classList.toggle("ap",view==="destinos");
  if(view==="cartoes"){["Todos",...P].forEach(p=>btn(p,p===prog,()=>{prog=p;build()}));sep();
   const i=document.createElement("input");i.placeholder="Buscar cartão ou banco…";i.value=q;i.oninput=e=>{q=e.target.value.toLowerCase();drawC()};nav.appendChild(i);drawC()}
- else{["Todas",...REG].forEach(r=>btn(r,r===reg,()=>{reg=r;aer="";build()}));sep();
-  sel([["","Todos os aeroportos"],...AEROPORTOS.filter(a=>reg==="Todas"||a.regiao===reg).map(a=>[a.iata,a.iata+" · "+a.cidade])],aer,v=>{aer=v;drawD()});
+ else{btn("Todos",!aer,()=>{aer="";build()});AEROPORTOS.forEach(a=>btn(a.iata+" - "+a.cidade.split(" · ").pop(),aer===a.iata,()=>{aer=a.iata;build()}));
+  const b2=document.createElement("div");b2.style.cssText="flex-basis:100%;height:0";nav.appendChild(b2);
   sel([["Todos","Todos os espaços"],["S","Só salas VIP"],["R","Restaurantes"],["D","Descanso"],["O","Bem-estar"]],tipo,v=>{tipo=v;drawD()});
   sel([["","Meu cartão: qualquer"],...CARTOES.map(c=>[String(c.n),c.n+". "+c.nome])],meu,v=>{meu=v;drawD()});drawD()}}
 function ccard(c){const n=AEROPORTOS.filter(a=>a.esp.some(e=>canUse(c,e))).length;
- return `<div class="card"><div class="cc"><span class="rank">${c.n}</span><div class="plastic" style="background:${grad(c)}"><div class="bank">${esc(c.nome.replace(/ (Visa|Mastercard).*$/,""))}</div><div class="chipm"></div><div class="band">${esc(c.band)}</div></div></div>
+ return `<div class="card"><div class="cc"><span class="rank">${c.n}</span><img class="cimg" src="${esc(c.img)}" alt="${esc(c.nome)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'plastic',style:'background:${grad(c)}',innerHTML:'<div class=bank>${esc(c.nome)}</div>'}))"></div>
  <div class="body"><h3>${c.n}. ${esc(c.nome)}</h3><div class="chips">${c.progs.map(chip).join("")}</div><div class="desc">${esc(c.resumo)}</div>
  <div class="row"><b>Salas VIP</b><span>${esc(c.salas)}</span></div><div class="row"><b>Anuidade</b><span>${esc(c.anu)}</span></div><div class="row"><b>Pontos</b><span>${esc(c.pts)}</span></div>
  <div class="row"><b>Como pedir</b><span>${esc(c.como)}</span></div><div class="row"><b>Site</b><a href="https://${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^www\./,""))}</a></div>
@@ -106,7 +108,7 @@ function ecard(e,c){const mine=c&&canUse(c,e);const f=JSON.stringify(e.fotos.sli
  return `<div class="card${mine?" mine":""}"><div class="ph empty" data-f="${esc(f)}" data-t="${TY[e.t]}">Carregando foto…</div><div class="body"><h3>${esc(e.nome)}</h3><div class="meta">${esc(e.loc)} · ${TY[e.t]}</div><div class="chips">${pr}${ex}</div>${e.nota?`<div class="desc" style="color:var(--mute)">${esc(e.nota)}</div>`:""}</div></div>`}
 function drawD(){const c=meu?CARTOES.find(x=>String(x.n)===meu):null;let out="";
  if(c)out+=`<div class="who" style="margin-top:20px"><b>Seu cartão:</b> ${esc(c.nome)} · ${c.progs.map(chip).join(" ")}<br>${esc(c.salas)}<br><span style="color:var(--mute)">Destacamos com borda os espaços em que ele dá acesso. Aeroportos sem nenhum espaço compatível ficam ocultos.</span></div>`;
- for(const r of REG){if(reg!=="Todas"&&reg!==r)continue;const as=AEROPORTOS.filter(a=>a.regiao===r&&(!aer||a.iata===aer));let sec="";
+ for(const r of REG){if(false)continue;const as=AEROPORTOS.filter(a=>a.regiao===r&&(!aer||a.iata===aer));let sec="";
   for(const a of as){let es=a.esp.filter(e=>tipo==="Todos"||e.t===tipo);if(c)es=es.filter(e=>canUse(c,e));if(!es.length)continue;
    const s=a.esp.filter(e=>e.t==="S").length;const pg=[...new Set(a.esp.flatMap(e=>e.progs))];
    const who=pg.map(p=>`${chip(p)} ${CARTOES.filter(x=>x.progs.includes(p)).map(x=>x.n).join(", ")}`).join("<br>");
