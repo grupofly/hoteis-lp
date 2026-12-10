@@ -71,7 +71,7 @@ footer{text-align:center;color:var(--mute);font-family:system-ui;font-size:12px;
 <div class="notice">Ter um cartão num programa não garante acesso a todas as salas dele. Franquias, anuidades e regras mudam: confirme no app do programa e com o emissor.</div>
 <main id="main"></main>
 <footer>Pesquisa Grupo Fly · nov–dez 2026 · Fontes: emissores, Passageiro de Primeira, Melhores Cartões, Cartões de Crédito.<br>Material informativo, não é oferta de crédito nem recomendação financeira. Fotos ilustrativas de sites especializados; marcas pertencem aos seus titulares.<br><a href="./">← 100 melhores hotéis do Brasil</a></footer>
-<script src="salas-dados.js?v=4"></script>
+<script src="salas-dados.js?v=5"></script>
 <script>
 const P=["LoungeKey","Priority Pass","DragonPass"],REG=["Sudeste","Sul","Centro-Oeste","Nordeste","Norte"],TY={S:"Sala VIP",R:"Restaurante",D:"Descanso",O:"Bem-estar"};
 let view=location.hash==="#destinos"?"destinos":"cartoes",prog="Todos",q="",reg="Todas",aer="",meu="",tipo="Todos";
@@ -85,18 +85,18 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{view=b.datas
 function btn(lbl,on,fn){const b=document.createElement("button");b.textContent=lbl;b.className=on?"on":"";b.onclick=fn;nav.appendChild(b)}
 function sel(opts,val,fn){const s=document.createElement("select");s.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(t)}</option>`).join("");s.onchange=e=>fn(e.target.value);nav.appendChild(s)}
 function sep(){const d=document.createElement("span");d.className="sep";nav.appendChild(d)}
-function build(){setTabs();nav.innerHTML="";nav.style.position=view==="destinos"?"static":"sticky";nav.classList.toggle("ap",view==="destinos");
+function build(){setTabs();nav.innerHTML="";
  if(view==="cartoes"){["Todos",...P].forEach(p=>btn(p,p===prog,()=>{prog=p;build()}));sep();
   const i=document.createElement("input");i.placeholder="Buscar cartão ou banco…";i.value=q;i.oninput=e=>{q=e.target.value.toLowerCase();drawC()};nav.appendChild(i);drawC()}
- else{btn("Todos",!aer,()=>{aer="";build()});AEROPORTOS.forEach(a=>btn(a.iata+" - "+a.cidade.split(" · ").pop(),aer===a.iata,()=>{aer=a.iata;build()}));
-  const b2=document.createElement("div");b2.style.cssText="flex-basis:100%;height:0";nav.appendChild(b2);
+ else{["Todas",...REG].forEach(r=>btn(r,r===reg,()=>{reg=r;aer="";build()}));sep();
+  sel([["","Todos os aeroportos"],...AEROPORTOS.filter(a=>reg==="Todas"||a.regiao===reg).map(a=>[a.iata,a.iata+" · "+a.cidade])],aer,v=>{aer=v;drawD()});
   sel([["Todos","Todos os espaços"],["S","Só salas VIP"],["R","Restaurantes"],["D","Descanso"],["O","Bem-estar"]],tipo,v=>{tipo=v;drawD()});
   sel([["","Meu cartão: qualquer"],...CARTOES.map(c=>[String(c.n),c.n+". "+c.nome])],meu,v=>{meu=v;drawD()});drawD()}}
 function ccard(c){const n=AEROPORTOS.filter(a=>a.esp.some(e=>canUse(c,e))).length;
  return `<div class="card"><div class="cc"><span class="rank">${c.n}</span><img class="cimg" src="${esc(c.img)}" alt="${esc(c.nome)}" referrerpolicy="no-referrer" data-b="${esc(c.img2)}" onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.replaceWith(Object.assign(document.createElement('div'),{className:'plastic',style:'background:${grad(c)}',innerHTML:'<div class=bank>${esc(c.nome)}</div>'}))"></div>
  <div class="body"><h3>${c.n}. ${esc(c.nome)}</h3><div class="chips">${c.progs.map(chip).join("")}</div><div class="desc">${esc(c.resumo)}</div>
  <div class="row"><b>Salas VIP</b><span>${esc(c.salas)}</span></div><div class="row"><b>Anuidade</b><span>${esc(c.anu)}</span></div><div class="row"><b>Pontos</b><span>${esc(c.pts)}</span></div>
- <div class="row"><b>Como pedir</b><span>${esc(c.como)}</span></div><div class="row"><b>Site</b><a href="https://${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^www\./,""))}</a></div>
+ <div class="row"><b>Como pedir</b><span>${esc(c.como)}</span></div><div class="row"><b>Site</b><a href="${esc(c.site)}" target="_blank" rel="noopener">Pedir o cartão · ${esc(new URL(c.site).hostname.replace(/^www\./,""))}</a></div>
  <div class="row"><b>Destinos</b><span>${n?`<a href="#destinos" onclick="meu='${c.n}';view='destinos';build();return false">${n} aeroporto${n>1?"s":""} com acesso →</a>`:"Consulte o emissor"}</span></div>
  ${c.aten?`<div class="alert">Atenção: ${esc(c.aten)}</div>`:""}</div></div>`}
 function drawC(){let out="";for(const g of["Acesso mais amplo","Acessos limitados ou a confirmar","Companhias aéreas e varejo"]){
@@ -108,7 +108,7 @@ function ecard(e,c){const mine=c&&canUse(c,e);const f=JSON.stringify(e.fotos.sli
  return `<div class="card${mine?" mine":""}"><div class="ph empty" data-f="${esc(f)}" data-t="${TY[e.t]}">Carregando foto…</div><div class="body"><h3>${esc(e.nome)}</h3><div class="meta">${esc(e.loc)} · ${TY[e.t]}</div><div class="chips">${pr}${ex}</div>${e.nota?`<div class="desc" style="color:var(--mute)">${esc(e.nota)}</div>`:""}</div></div>`}
 function drawD(){const c=meu?CARTOES.find(x=>String(x.n)===meu):null;let out="";
  if(c)out+=`<div class="who" style="margin-top:20px"><b>Seu cartão:</b> ${esc(c.nome)} · ${c.progs.map(chip).join(" ")}<br>${esc(c.salas)}<br><span style="color:var(--mute)">Destacamos com borda os espaços em que ele dá acesso. Aeroportos sem nenhum espaço compatível ficam ocultos.</span></div>`;
- for(const r of REG){if(false)continue;const as=AEROPORTOS.filter(a=>a.regiao===r&&(!aer||a.iata===aer));let sec="";
+ for(const r of REG){if(reg!=="Todas"&&reg!==r)continue;const as=AEROPORTOS.filter(a=>a.regiao===r&&(!aer||a.iata===aer));let sec="";
   for(const a of as){let es=a.esp.filter(e=>tipo==="Todos"||e.t===tipo);if(c)es=es.filter(e=>canUse(c,e));if(!es.length)continue;
    const s=a.esp.filter(e=>e.t==="S").length;const pg=[...new Set(a.esp.flatMap(e=>e.progs))];
    const who=pg.map(p=>`${chip(p)} ${CARTOES.filter(x=>x.progs.includes(p)).map(x=>x.n).join(", ")}`).join("<br>");
