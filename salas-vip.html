@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cartões & Salas VIP do Brasil</title>
+<link rel="icon" href="icone-vp.png">
+<style>
+:root{--ink:#1d1b18;--mute:#6b665e;--line:#e6e1d8;--bg:#faf8f4;--acc:#7a5c2e}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink)}
+header{padding:48px 24px 36px;text-align:center;background:#141414;color:#fff}header img{height:64px;margin-bottom:20px}
+header h1{font-size:40px;margin:0 0 8px;font-weight:normal}header p{color:#bbb;margin:0;font-family:system-ui,sans-serif}
+.tabs{display:flex;justify-content:center;gap:0;margin-top:24px;font-family:system-ui,sans-serif}
+.tabs button{background:transparent;color:#bbb;border:1px solid #444;padding:10px 22px;cursor:pointer;font-size:15px}
+.tabs button:first-child{border-radius:24px 0 0 24px}.tabs button:last-child{border-radius:0 24px 24px 0}
+.tabs button.on{background:#fff;color:#141414;border-color:#fff}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:22px;font-family:system-ui;color:#ddd;font-size:13px;flex-wrap:wrap}
+.stats b{display:block;font-family:Georgia,serif;font-size:26px;font-weight:normal;color:#fff}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;font-family:system-ui,sans-serif;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav input,nav select{padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:14px;max-width:280px}
+nav input{min-width:200px}nav .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+main{max-width:1200px;margin:0 auto;padding:24px}
+h2{font-weight:normal;font-size:28px;margin:40px 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h2 small{color:#999;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.body{padding:16px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.45;flex:1}
+.body h3{font-family:Georgia,serif;font-weight:normal;font-size:20px;margin:0 0 4px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:8px}
+.desc{margin:8px 0 12px}.row{margin:4px 0;display:flex;gap:8px}.row b{flex:0 0 82px;color:var(--mute);font-weight:normal}
+a{color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{font-size:11px;padding:3px 9px;border-radius:12px;font-family:system-ui;font-weight:600;letter-spacing:.2px}
+.LoungeKey{background:#e9f0fb;color:#1f4f9a}.Priority{background:#f6ead9;color:#8a5a12}.DragonPass{background:#fbe8e6;color:#a3322a}.own{background:#eee;color:#555}
+.alert{margin-top:10px;background:#fff7e6;border-left:3px solid #d9a03f;padding:8px 10px;font-size:12.5px;color:#6a4d12;border-radius:0 6px 6px 0}
+/* cartão visual */
+.cc{height:200px;display:flex;align-items:center;justify-content:center;background:#f1ede6;position:relative}
+.plastic{width:270px;height:170px;border-radius:14px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.25);font-family:system-ui;position:relative;overflow:hidden}
+.plastic:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.18),transparent 45%)}
+.plastic .bank{font-size:15px;font-weight:700;letter-spacing:.3px;line-height:1.2;max-width:200px}
+.plastic .chipm{width:38px;height:28px;border-radius:5px;background:linear-gradient(135deg,#e8d29a,#b8974f)}
+.plastic .band{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;opacity:.9;text-align:right}
+.rank{position:absolute;top:12px;left:14px;font-family:Georgia,serif;font-size:30px;color:#c9bfae}
+/* espaços */
+.ph{height:180px;background:#eee;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ty{position:absolute;top:10px;left:10px;background:rgba(20,20,20,.78);color:#fff;font-family:system-ui;font-size:11px;padding:3px 9px;border-radius:12px;letter-spacing:.4px;text-transform:uppercase}
+.ph.empty{display:flex;align-items:center;justify-content:center;color:var(--mute);font-family:system-ui;font-size:13px}
+.aphead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.aphead .iata{font-family:system-ui;font-weight:700;background:var(--ink);color:#fff;padding:2px 10px;border-radius:6px;font-size:18px}
+.who{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0 0;font-family:system-ui;font-size:13px;line-height:1.6}
+.who b{color:var(--mute);font-weight:600}
+.notice{max-width:900px;margin:24px auto 0;font-family:system-ui;font-size:13px;color:#6a4d12;background:#fff7e6;border:1px solid #f0dcae;border-radius:8px;padding:12px 16px;text-align:center}
+.mine{outline:2px solid var(--acc)}
+footer{text-align:center;color:var(--mute);font-family:system-ui;font-size:12px;padding:40px;line-height:1.6}
+@media(max-width:600px){header h1{font-size:30px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="logo-vp.png" alt="VP"><h1>Cartões &amp; Salas VIP do Brasil</h1>
+<p>Ranking dos 43 cartões com acesso a salas VIP e os espaços de cada aeroporto</p>
+<div class="stats"><div><b>43</b>cartões</div><div><b>45</b>aeroportos</div><div><b>110</b>salas VIP</div><div><b>204</b>espaços</div></div>
+<div class="tabs"><button data-v="cartoes">Ranking de cartões</button><button data-v="destinos">Salas por destino</button></div>
+</header>
+<nav id="nav"></nav>
+<div class="notice">Ter um cartão num programa não garante acesso a todas as salas dele. Franquias, anuidades e regras mudam: confirme no app do programa e com o emissor.</div>
+<main id="main"></main>
+<footer>Pesquisa Grupo Fly · nov–dez 2026 · Fontes: emissores, Passageiro de Primeira, Melhores Cartões, Cartões de Crédito.<br>Material informativo, não é oferta de crédito nem recomendação financeira. Fotos ilustrativas de sites especializados; marcas pertencem aos seus titulares.<br><a href="./">← 100 melhores hotéis do Brasil</a></footer>
+<script src="salas-dados.js"></script>
+<script>
+const P=["LoungeKey","Priority Pass","DragonPass"],REG=["Sudeste","Sul","Centro-Oeste","Nordeste","Norte"],TY={S:"Sala VIP",R:"Restaurante",D:"Descanso",O:"Bem-estar"};
+let view=location.hash==="#destinos"?"destinos":"cartoes",prog="Todos",q="",reg="Todas",aer="",meu="",tipo="Todos";
+const $=s=>document.querySelector(s),nav=$("#nav");
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const chip=p=>`<span class="chip ${p.split(" ")[0].replace("Próprio/a","own")}">${p==="Próprio/a confirmar"?"Acesso próprio / a confirmar":esc(p)}</span>`;
+function grad(c){const b=c.band;if(/Centurion|American/.test(b))return"linear-gradient(135deg,#9a9a9a,#4b4b4b)";if(/Privilege/.test(b))return"linear-gradient(135deg,#2b2b2b,#000)";if(/Legend/.test(b))return"linear-gradient(135deg,#2e3440,#0b0d12)";if(/Elo/.test(b))return"linear-gradient(135deg,#222,#3c3c3c)";if(/Platinum/.test(b))return"linear-gradient(135deg,#9aa4b1,#5d6773)";if(/Infinite/.test(b))return"linear-gradient(135deg,#1a2a52,#0c1430)";return"linear-gradient(135deg,#1c1c1c,#3a3a3a)"}
+function canUse(c,e){if(e.ex.includes(c.n))return true;return e.progs.some(p=>c.progs.includes(p))}
+function setTabs(){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===view))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;history.replaceState(null,"","#"+view);build();window.scrollTo({top:$("nav").offsetTop,behavior:"smooth"})});
+function btn(lbl,on,fn){const b=document.createElement("button");b.textContent=lbl;b.className=on?"on":"";b.onclick=fn;nav.appendChild(b)}
+function sel(opts,val,fn){const s=document.createElement("select");s.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(t)}</option>`).join("");s.onchange=e=>fn(e.target.value);nav.appendChild(s)}
+function sep(){const d=document.createElement("span");d.className="sep";nav.appendChild(d)}
+function build(){setTabs();nav.innerHTML="";
+ if(view==="cartoes"){["Todos",...P].forEach(p=>btn(p,p===prog,()=>{prog=p;build()}));sep();
+  const i=document.createElement("input");i.placeholder="Buscar cartão ou banco…";i.value=q;i.oninput=e=>{q=e.target.value.toLowerCase();drawC()};nav.appendChild(i);drawC()}
+ else{["Todas",...REG].forEach(r=>btn(r,r===reg,()=>{reg=r;aer="";build()}));sep();
+  sel([["","Todos os aeroportos"],...AEROPORTOS.filter(a=>reg==="Todas"||a.regiao===reg).map(a=>[a.iata,a.iata+" · "+a.cidade])],aer,v=>{aer=v;drawD()});
+  sel([["Todos","Todos os espaços"],["S","Só salas VIP"],["R","Restaurantes"],["D","Descanso"],["O","Bem-estar"]],tipo,v=>{tipo=v;drawD()});
+  sel([["","Meu cartão: qualquer"],...CARTOES.map(c=>[String(c.n),c.n+". "+c.nome])],meu,v=>{meu=v;drawD()});drawD()}}
+function ccard(c){const n=AEROPORTOS.filter(a=>a.esp.some(e=>canUse(c,e))).length;
+ return `<div class="card"><div class="cc"><span class="rank">${c.n}</span><div class="plastic" style="background:${grad(c)}"><div class="bank">${esc(c.nome.replace(/ (Visa|Mastercard).*$/,""))}</div><div class="chipm"></div><div class="band">${esc(c.band)}</div></div></div>
+ <div class="body"><h3>${c.n}. ${esc(c.nome)}</h3><div class="chips">${c.progs.map(chip).join("")}</div><div class="desc">${esc(c.resumo)}</div>
+ <div class="row"><b>Salas VIP</b><span>${esc(c.salas)}</span></div><div class="row"><b>Anuidade</b><span>${esc(c.anu)}</span></div><div class="row"><b>Pontos</b><span>${esc(c.pts)}</span></div>
+ <div class="row"><b>Como pedir</b><span>${esc(c.como)}</span></div><div class="row"><b>Site</b><a href="https://${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^www\./,""))}</a></div>
+ <div class="row"><b>Destinos</b><span>${n?`<a href="#destinos" onclick="meu='${c.n}';view='destinos';build();return false">${n} aeroporto${n>1?"s":""} com acesso →</a>`:"Consulte o emissor"}</span></div>
+ ${c.aten?`<div class="alert">Atenção: ${esc(c.aten)}</div>`:""}</div></div>`}
+function drawC(){let out="";for(const g of["Acesso mais amplo","Acessos limitados ou a confirmar","Companhias aéreas e varejo"]){
+ const l=CARTOES.filter(c=>c.grupo===g&&(prog==="Todos"||c.progs.includes(prog))&&(!q||(c.nome+" "+c.band).toLowerCase().includes(q)));if(!l.length)continue;
+ out+=`<h2>${g} <small>(${l.length})</small></h2><div class="grid">${l.map(ccard).join("")}</div>`}
+ $("#main").innerHTML=out||"<p>Nenhum cartão encontrado.</p>"}
+function ecard(e,c){const mine=c&&canUse(c,e);const f=JSON.stringify(e.fotos.slice(0,3));
+ const pr=e.progs.length?e.progs.map(chip).join(""):"";const ex=e.ex.length&&!e.progs.length?`<span class="chip own">Cartões específicos</span>`:"";
+ return `<div class="card${mine?" mine":""}"><div class="ph empty" data-f="${esc(f)}" data-t="${TY[e.t]}">Carregando foto…</div><div class="body"><h3>${esc(e.nome)}</h3><div class="meta">${esc(e.loc)} · ${TY[e.t]}</div><div class="chips">${pr}${ex}</div>${e.nota?`<div class="desc" style="color:var(--mute)">${esc(e.nota)}</div>`:""}</div></div>`}
+function drawD(){const c=meu?CARTOES.find(x=>String(x.n)===meu):null;let out="";
+ if(c)out+=`<div class="who" style="margin-top:20px"><b>Seu cartão:</b> ${esc(c.nome)} · ${c.progs.map(chip).join(" ")}<br>${esc(c.salas)}<br><span style="color:var(--mute)">Destacamos com borda os espaços em que ele dá acesso. Aeroportos sem nenhum espaço compatível ficam ocultos.</span></div>`;
+ for(const r of REG){if(reg!=="Todas"&&reg!==r)continue;const as=AEROPORTOS.filter(a=>a.regiao===r&&(!aer||a.iata===aer));let sec="";
+  for(const a of as){let es=a.esp.filter(e=>tipo==="Todos"||e.t===tipo);if(c)es=es.filter(e=>canUse(c,e));if(!es.length)continue;
+   const s=a.esp.filter(e=>e.t==="S").length;const pg=[...new Set(a.esp.flatMap(e=>e.progs))];
+   const who=pg.map(p=>`${chip(p)} ${CARTOES.filter(x=>x.progs.includes(p)).map(x=>x.n).join(", ")}`).join("<br>");
+   sec+=`<h2 class="aphead"><span class="iata">${a.iata}</span> ${esc(a.cidade)} <small>${s} sala${s!==1?"s":""} VIP · ${a.esp.length-s} outro${a.esp.length-s!==1?"s":""} espaço${a.esp.length-s!==1?"s":""}</small></h2>
+   <div class="grid">${es.map(e=>ecard(e,c)).join("")}</div>${c?"":`<div class="who"><b>Cartões do ranking por programa (nº):</b><br>${who}</div>`}`}
+  if(sec)out+=`<div style="margin-top:36px;font-family:system-ui;color:var(--acc);letter-spacing:3px;text-transform:uppercase;font-size:13px">${r}</div>`+sec}
+ $("#main").innerHTML=out||"<p style='font-family:system-ui;margin-top:30px'>Nenhum espaço encontrado com esses filtros.</p>";document.querySelectorAll(".ph[data-f]").forEach(fill)}
+function ok(u){return new Promise(r=>{const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{const w=i.naturalWidth,h=i.naturalHeight,a=w/h;r(w>=400&&h>=250&&a>0.6&&a<2.6?u:null)};i.onerror=()=>r(null);i.src=u})}
+async function fill(g){const urls=JSON.parse(g.dataset.f);let u=null;for(const x of urls){u=await ok(x);if(u)break}
+ if(!u){g.textContent="Foto indisponível";return}g.className="ph";g.innerHTML=`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer"><span class="ty">${esc(g.dataset.t)}</span>`}
+build();
+</script>
+</body>
+</html>
