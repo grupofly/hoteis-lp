@@ -71,7 +71,7 @@ footer{text-align:center;color:var(--mute);font-family:system-ui;font-size:12px;
 <div class="notice">Ter um cartão num programa não garante acesso a todas as salas dele. Franquias, anuidades e regras mudam: confirme no app do programa e com o emissor.</div>
 <main id="main"></main>
 <footer>Pesquisa Grupo Fly · nov–dez 2026 · Fontes: emissores, Passageiro de Primeira, Melhores Cartões, Cartões de Crédito.<br>Material informativo, não é oferta de crédito nem recomendação financeira. Fotos ilustrativas de sites especializados; marcas pertencem aos seus titulares.<br><a href="./">← 100 melhores hotéis do Brasil</a></footer>
-<script src="salas-dados.js?v=3"></script>
+<script src="salas-dados.js?v=4"></script>
 <script>
 const P=["LoungeKey","Priority Pass","DragonPass"],REG=["Sudeste","Sul","Centro-Oeste","Nordeste","Norte"],TY={S:"Sala VIP",R:"Restaurante",D:"Descanso",O:"Bem-estar"};
 let view=location.hash==="#destinos"?"destinos":"cartoes",prog="Todos",q="",reg="Todas",aer="",meu="",tipo="Todos";
@@ -93,7 +93,7 @@ function build(){setTabs();nav.innerHTML="";nav.style.position=view==="destinos"
   sel([["Todos","Todos os espaços"],["S","Só salas VIP"],["R","Restaurantes"],["D","Descanso"],["O","Bem-estar"]],tipo,v=>{tipo=v;drawD()});
   sel([["","Meu cartão: qualquer"],...CARTOES.map(c=>[String(c.n),c.n+". "+c.nome])],meu,v=>{meu=v;drawD()});drawD()}}
 function ccard(c){const n=AEROPORTOS.filter(a=>a.esp.some(e=>canUse(c,e))).length;
- return `<div class="card"><div class="cc"><span class="rank">${c.n}</span><img class="cimg" src="${esc(c.img)}" alt="${esc(c.nome)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'plastic',style:'background:${grad(c)}',innerHTML:'<div class=bank>${esc(c.nome)}</div>'}))"></div>
+ return `<div class="card"><div class="cc"><span class="rank">${c.n}</span><img class="cimg" src="${esc(c.img)}" alt="${esc(c.nome)}" referrerpolicy="no-referrer" data-b="${esc(c.img2)}" onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.replaceWith(Object.assign(document.createElement('div'),{className:'plastic',style:'background:${grad(c)}',innerHTML:'<div class=bank>${esc(c.nome)}</div>'}))"></div>
  <div class="body"><h3>${c.n}. ${esc(c.nome)}</h3><div class="chips">${c.progs.map(chip).join("")}</div><div class="desc">${esc(c.resumo)}</div>
  <div class="row"><b>Salas VIP</b><span>${esc(c.salas)}</span></div><div class="row"><b>Anuidade</b><span>${esc(c.anu)}</span></div><div class="row"><b>Pontos</b><span>${esc(c.pts)}</span></div>
  <div class="row"><b>Como pedir</b><span>${esc(c.como)}</span></div><div class="row"><b>Site</b><a href="https://${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^www\./,""))}</a></div>
